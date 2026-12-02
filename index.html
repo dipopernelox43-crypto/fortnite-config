@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Персональный подбор настроек Fortnite под ваш компьютер и желаемый FPS.">
+<title>FORTNITE CONFIG — Персональные настройки</title>
+<style>
+:root{--bg:#090b12;--panel:#121725;--panel2:#171f30;--line:#263149;--text:#f4f6fb;--muted:#9ba8bf;--red:#ff4655;--cyan:#59d9ff;--green:#73e0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#26365b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:34px}.brand{font-weight:900;letter-spacing:1.6px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:20px}
+.hero{margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:10px 0 12px;letter-spacing:-1.8px}.hero p{color:var(--muted);max-width:700px;margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(145deg,rgba(23,31,48,.98),rgba(15,20,32,.98));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0003}.card h2{font-size:18px;margin:0 0 18px}.section{margin-bottom:19px}.section:last-child{margin-bottom:0}label,.field-title{display:block;font-weight:700;margin-bottom:7px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+input,select{width:100%;background:#0b101b;border:1px solid #303c55;border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{border:1px solid #35425d;background:#0d1421;color:var(--text);border-radius:11px;padding:12px 8px;cursor:pointer;text-align:center;font-weight:800}.preset small{display:block;color:var(--muted);font-weight:400;font-size:11px}.preset.active{border-color:var(--red);background:#351821}
+.range-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.range-row output{color:var(--cyan);font-weight:800}input[type=range]{padding:0;accent-color:var(--red);border:0;background:transparent}
+.actions{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:11px;padding:13px 17px;font-weight:900;cursor:pointer}.primary{background:var(--red);color:white;flex:1}.secondary{background:#263149;color:white}
+.results{grid-column:1/-1}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;color:var(--green);border:1px solid #2e684d;background:#153526;padding:5px 9px;border-radius:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:#0b111d;border:1px solid var(--line);border-radius:12px;padding:13px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#0b111d;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:9px;cursor:pointer}.tab.active{color:white;border-color:var(--cyan)}
+.setting-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.setting{background:#0b111d;border:1px solid var(--line);border-radius:10px;padding:11px}.setting span{display:block;color:var(--muted);font-size:11px}.setting b{font-size:14px}
+.note{font-size:12px;color:var(--muted);margin-top:14px}.warning{border-left:3px solid #f0b64b;padding:10px 12px;background:#282315;color:#e8d8ae;border-radius:0 9px 9px 0;font-size:12px;margin-top:14px}
+footer{color:#69758c;text-align:center;font-size:11px;margin-top:28px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.results{grid-column:auto}.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.setting-list{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">FORTNITE <span>CONFIG</span></div><div class="tag">PERSONAL SETTINGS BUILDER · 2026</div></header>
+<section class="hero"><div class="eyebrow">BUILD YOUR OWN SETUP</div><h1>Твои настройки.<br><span style="color:var(--red)">Твой стиль игры.</span></h1><p>Укажи характеристики компьютера, желаемый FPS и выбери приоритет — соревновательная производительность, красивая картинка или баланс. Сайт соберёт стартовый профиль Fortnite.</p></section>
+
+<div class="layout">
+<section class="card">
+<h2>01 / Твой компьютер</h2>
+<div class="section"><label for="cpu">Процессор</label><input id="cpu" placeholder="Например: Intel Core i5-7400"></div>
+<div class="section"><label for="gpu">Видеокарта</label><input id="gpu" placeholder="Например: NVIDIA GTX 1050 Ti"></div>
+<div class="two">
+<div class="section"><label for="ram">Оперативная память</label><select id="ram"><option>4 ГБ</option><option>8 ГБ</option><option selected>16 ГБ</option><option>32 ГБ</option><option>64 ГБ</option></select></div>
+<div class="section"><label for="drive">Где установлена игра</label><select id="drive"><option>SSD</option><option>HDD</option><option>Не знаю</option></select></div>
+</div>
+<div class="two">
+<div class="section"><label for="os">Операционная система</label><select id="os"><option>Windows 11</option><option selected>Windows 10</option></select></div>
+<div class="section"><label for="resolution">Разрешение монитора</label><select id="resolution"><option>1280×720</option><option>1600×900</option><option selected>1920×1080</option><option>2560×1440</option><option>3840×2160</option></select></div>
+</div>
+<div class="section"><label for="hz">Частота монитора</label><select id="hz"><option>60 Гц</option><option>75 Гц</option><option selected>144 Гц</option><option>165 Гц</option><option>240 Гц</option><option>360 Гц</option></select></div>
+</section>
+
+<section class="card">
+<h2>02 / Как ты хочешь играть?</h2>
+<div class="section"><div class="field-title">Выбери стиль настройки</div>
+<div class="presets">
+<button class="preset active" data-mode="comp">Киберспорт<small>FPS и отзывчивость</small></button>
+<button class="preset" data-mode="beauty">Красивая<small>Картинка и детали</small></button>
+<button class="preset" data-mode="balance">Баланс<small>FPS + качество</small></button>
+</div></div>
+<div class="section"><div class="range-row"><label for="target">Желаемый FPS</label><output id="fpsValue">120 FPS</output></div><input id="target" type="range" min="30" max="360" step="10" value="120"><div class="hint">Выбирай цель реалистично: фактический FPS зависит от железа и сцены.</div></div>
+<div class="two">
+<div class="section"><label for="render">Режим рендеринга</label><select id="render"><option value="auto" selected>Подобрать автоматически</option><option>Performance Mode</option><option>DirectX 11</option><option>DirectX 12</option></select></div>
+<div class="section"><label for="priority">Что важнее?</label><select id="priority"><option>Максимум FPS</option><option>Стабильность без фризов</option><option>Качество изображения</option></select></div>
+</div>
+<div class="section"><label for="gpuBrand">Производитель видеокарты</label><select id="gpuBrand"><option>NVIDIA</option><option>AMD</option><option>Intel</option><option>Не знаю</option></select></div>
+<div class="actions"><button class="btn primary" id="build">СОЗДАТЬ МОИ НАСТРОЙКИ</button><button class="btn secondary" id="reset">Сброс</button></div>
+</section>
+
+<section class="card results" id="results">
+<div class="result-head"><h2>03 / Твой персональный профиль</h2><span class="pill">ГОТОВО К НАСТРОЙКЕ</span></div>
+<div class="stats"><div class="stat"><b id="profile">Киберспорт</b><span>Выбранный стиль</span></div><div class="stat"><b id="goal">120 FPS</b><span>Твоя цель</span></div><div class="stat"><b id="quality">Низкие</b><span>Общий уровень графики</span></div></div>
+<div class="tabs"><button class="tab active" data-tab="game">Fortnite</button><button class="tab" data-tab="windows">Windows</button><button class="tab" data-tab="driver">Видеокарта</button></div>
+<div id="settings" class="setting-list"></div>
+<div class="warning">Это рекомендуемый стартовый профиль, а не гарантия указанного FPS. После применения проверь игру в матче и меняй по одному параметру. Названия и доступность опций могут отличаться после обновлений Fortnite.</div>
+<div class="actions"><button class="btn primary" id="copy">СКОПИРОВАТЬ НАСТРОЙКИ</button><button class="btn secondary" id="download">Скачать TXT</button></div>
+<p class="note">Совет: если игра начинает дёргаться, снизь цель FPS до стабильного значения. Стабильные 60 FPS обычно приятнее, чем скачущие 90–120 FPS.</p>
+</section>
+</div>
+<footer>Неофициальный фанатский инструмент. Не связан с Epic Games или Fortnite. Не меняет файлы игры и не обещает гарантированное увеличение FPS.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='comp', currentTab='game', generated='';
+const modeNames={comp:'Киберспорт',beauty:'Красивая',balance:'Баланс'};
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;}));
+$('target').addEventListener('input',()=> $('fpsValue').textContent=$('target').value+' FPS');
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentTab=b.dataset.tab;renderTab();}));
+function makeProfile(){
+ const target=+$('target').value, ram=parseInt($('ram').value), res=$('resolution').value;
+ let render=$('render').value;
+ if(render==='auto') render=(target>=100||mode==='comp')?'Performance Mode':'DirectX 11';
+ let quality=mode==='beauty'?'Средние':mode==='balance'?'Низкие–средние':'Низкие';
+ let game=[
+ ['Режим окна','Полноэкранный'],['Разрешение',res],['Ограничение FPS',target+' FPS (если держится стабильно)'],
+ ['V-Sync','Выкл.'],['Размытие движения','Выкл.'],['Режим рендеринга',render],
+ ['3D Resolution',mode==='beauty'?'90–100%':mode==='balance'?'80–100%':'70–100%'],
+ ['Дистанция прорисовки',mode==='beauty'?'Дальняя':mode==='balance'?'Средняя':'Близкая или средняя'],
+ ['Текстуры',mode==='beauty'?'Средние': 'Низкие'],['Эффекты',mode==='beauty'?'Средние':'Низкие'],
+ ['Постобработка','Низкая'],['Тени','Выкл.'],['Показывать FPS','Вкл.']
+ ];
+ let windows=[['Игровой режим', 'Вкл.'],['Приложения в фоне','Закрыть ненужные'],['Автозагрузка','Отключить ненужное'],['Питание','Режим производительности, если доступен'],['Драйвер видеокарты','Обновить с официального сайта'],['Место на диске','Оставить свободное место'],['Файл подкачки','Не отключать вручную']];
+ let driver=$('gpuBrand').value==='NVIDIA'?[['Режим питания','Предпочтителен режим максимальной производительности для Fortnite'],['Вертикальная синхронизация','Выкл. (если нет разрывов/особых причин)'],['Фильтрация текстур','Высокая производительность'],['Низкая задержка','Проверить Reflex в Fortnite; не включать все режимы одновременно']]:
+ $('gpuBrand').value==='AMD'?[['Профиль','Стандартный или игровой'],['Radeon Anti-Lag','Проверить совместимость и стабильность'],['Вертикальная синхронизация','Выкл. (по необходимости)'],['Драйвер','Официальный актуальный драйвер']]:
+ [['Профиль графики','Производительность'],['Драйвер','Официальный актуальный драйвер'],['Параметры энергопотребления','Производительный режим, если доступен']];
+ if(mode==='beauty'){game[7][1]='Дальняя';game[8][1]='Средние';game[9][1]='Средние';}
+ if(mode==='balance'){game[7][1]='Средняя';game[8][1]=ram>=16?'Средние':'Низкие';}
+ if(ram<=8){game[8][1]='Низкие';game[9][1]='Низкие';}
+ if(render==='Performance Mode'){game[8][1]='Низкие';game[9][1]='Низкие';}
+ return {game,windows,driver,render,quality,target};
+}
+function renderTab(){
+ const p=makeProfile(), data=p[currentTab], labels={game:'Настройка',windows:'Параметр Windows',driver:'Параметр драйвера'};
+ $('settings').innerHTML=data.map(([a,b])=>`<div class="setting"><span>${a}</span><b>${b}</b></div>`).join('');
+ $('profile').textContent=modeNames[mode];$('goal').textContent=p.target+' FPS';$('quality').textContent=p.quality;
+ const lines=['FORTNITE CONFIG — ПЕРСОНАЛЬНЫЕ НАСТРОЙКИ','Стиль: '+modeNames[mode],'Процессор: '+($('cpu').value||'не указан'),'Видеокарта: '+($('gpu').value||'не указана'),'ОЗУ: '+$('ram').value,'Цель: '+p.target+' FPS','Рендеринг: '+p.render,''];
+ for(const [name,arr] of [['FORTNITE',p.game],['WINDOWS',p.windows],['ВИДЕОКАРТА',p.driver]]){lines.push('['+name+']');arr.forEach(([a,b])=>lines.push(a+': '+b));lines.push('');}
+ lines.push('Примечание: это рекомендации, не гарантия FPS. Проверяй результат в игре.');
+ generated=lines.join('\n');
+}
+$('build').addEventListener('click',()=>{renderTab();$('results').scrollIntoView({behavior:'smooth',block:'start'});});
+$('copy').addEventListener('click',async()=>{renderTab();try{await navigator.clipboard.writeText(generated);$('copy').textContent='СКОПИРОВАНО!';setTimeout(()=>$('copy').textContent='СКОПИРОВАТЬ НАСТРОЙКИ',1600);}catch(e){alert('Не удалось скопировать автоматически. Используй «Скачать TXT».');}});
+$('download').addEventListener('click',()=>{renderTab();const blob=new Blob([generated],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fortnite-personal-settings.txt';a.click();URL.revokeObjectURL(a.href);});
+$('reset').addEventListener('click',()=>{['cpu','gpu'].forEach(x=>$(x).value='');$('ram').value='16 ГБ';$('drive').value='SSD';$('os').value='Windows 10';$('resolution').value='1920×1080';$('hz').value='144 Гц';$('target').value=120;$('fpsValue').textContent='120 FPS';$('render').value='auto';$('priority').selectedIndex=0;$('gpuBrand').value='NVIDIA';mode='comp';document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.mode==='comp'));renderTab();});
+renderTab();
+</script>
+</body></html>
